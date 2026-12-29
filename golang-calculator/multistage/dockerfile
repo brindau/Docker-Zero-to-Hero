@@ -1,0 +1,23 @@
+################################
+#Based image
+################################
+
+FROM ubuntu AS build
+
+RUN apt-get update && apt-get install -y golang-go
+
+ENV G01111MODULES=off
+
+COPY . .
+
+RUN CGO_ENABLED=0 go build -o /app .
+
+####################################
+#Multi-stage
+####################################
+
+FROM scratch
+
+COPY --from=build /app /app
+
+ENTRYPOINT ["/app"]

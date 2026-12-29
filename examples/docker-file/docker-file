@@ -1,0 +1,17 @@
+FROM ubuntu:latest
+
+#Sets the active directory inside the container
+WORKDIR /app
+
+#Copies files or directories from your local build context into the container
+COPY . /app
+
+#Executes shell commands during the build process
+RUN apt-get update && apt-get install -y python3 python3-pip
+
+#Sets persistent environment variables 
+ENV NAME World
+
+#Provides the default command 
+CMD ["python3" , "app.py"]
+
